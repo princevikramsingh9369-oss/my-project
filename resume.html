@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Resume Builder</title>
+<style>
+body {font-family: Arial; margin:0; background:#eef2f7;}
+.container {display:flex; flex-wrap:wrap;}
+.form {width:35%; padding:20px; background:#fff;}
+.preview {width:65%; padding:20px;}
+input, textarea, select {width:100%; margin:6px 0; padding:10px; border-radius:8px; border:1px solid #ccc;}
+button {padding:10px; margin-top:10px; border:none; border-radius:8px; cursor:pointer;}
+.generate {background:#4CAF50; color:#fff;}
+.print {background:#2196F3; color:#fff;}
+.resume {background:#fff; padding:25px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1);} 
+.dark {background:#1e1e1e; color:#fff;}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="form">
+<h2>Resume Builder</h2>
+<input id="name" placeholder="Full Name">
+<input id="email" placeholder="Email">
+<input id="phone" placeholder="Phone">
+<input type="file" id="photo">
+
+<textarea id="summary" placeholder="Professional Summary"></textarea>
+<textarea id="skills" placeholder="Skills (comma separated)"></textarea>
+<textarea id="education" placeholder="Education"></textarea>
+<textarea id="experience" placeholder="Experience"></textarea>
+
+<select id="template">
+<option value="simple">Simple</option>
+<option value="modern">Modern</option>
+</select>
+
+<button class="generate" onclick="generateResume()">Generate Resume</button>
+<button class="print" onclick="window.print()">Download PDF</button>
+<button onclick="toggleDarkMode()">Toggle Dark Mode</button>
+</div>
+
+<div class="preview">
+<h2>Preview</h2>
+<div class="resume" id="resume"></div>
+</div>
+
+</div>
+
+<script>
+function generateResume(){
+let name=document.getElementById('name').value;
+let email=document.getElementById('email').value;
+let phone=document.getElementById('phone').value;
+let summary=document.getElementById('summary').value;
+let skills=document.getElementById('skills').value.split(',');
+let education=document.getElementById('education').value;
+let experience=document.getElementById('experience').value;
+let template=document.getElementById('template').value;
+
+let skillsHTML = skills.map(skill => `<li>${skill}</li>`).join('');
+
+let photoInput = document.getElementById('photo');
+let photoURL = photoInput.files[0] ? URL.createObjectURL(photoInput.files[0]) : '';
+
+let resumeHTML='';
+
+if(template==='modern'){
+resumeHTML=`
+<div style="display:flex; align-items:center; gap:20px;">
+${photoURL ? `<img src="${photoURL}" width="100" style="border-radius:50%;">` : ''}
+<div>
+<h1>${name}</h1>
+<p>${email} | ${phone}</p>
+</div>
+</div>
+<h3>Summary</h3>
+<p>${summary}</p>
+<h3>Skills</h3>
+<ul>${skillsHTML}</ul>
+<h3>Education</h3>
+<p>${education}</p>
+<h3>Experience</h3>
+<p>${experience}</p>
+`;
+} else {
+resumeHTML=`
+<h1>${name}</h1>
+<p>${email} | ${phone}</p>
+${photoURL ? `<img src="${photoURL}" width="100">` : ''}
+<h3>Summary</h3>
+<p>${summary}</p>
+<h3>Skills</h3>
+<ul>${skillsHTML}</ul>
+<h3>Education</h3>
+<p>${education}</p>
+<h3>Experience</h3>
+<p>${experience}</p>
+`;
+}
+
+document.getElementById('resume').innerHTML=resumeHTML;
+}
+
+function toggleDarkMode(){
+document.body.classList.toggle('dark');
+}
+</script>
+
+</body>
+</html>
